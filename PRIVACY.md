@@ -1,6 +1,6 @@
 # FairSplit privacy policy
 
-_Last updated: 26 November 2026 (notifications added)_
+_Last updated: 10 December 2026 (weekly balance check)_
 
 FairSplit helps people who live or travel together split expenses, share duties and manage their
 own money. This page explains what the app stores, where, and who can see it.
@@ -12,13 +12,16 @@ own money. This page explains what the app stores, where, and who can see it.
 | Your name, email and profile picture | Google Firebase (Firestore) | People in your home |
 | Shared expenses, payments, groups and duties | Firestore, inside your home | Members of that home, or of that group or 1-on-1 ledger |
 | Your personal ledger, budgets, goals and accounts | Firestore, under your account | Only you |
-| Photos and voice notes you attach | **Only on phones**, never uploaded | The people the item is shared with, copied phone to phone over Bluetooth or Wi-Fi |
+| Photos you attach | Firestore, compressed (WebP, under 700 KB), and on the phones that open them | The people the item is shared with (for a personal entry, only you) |
+| Voice notes you attach | **Only on phones**, never uploaded | The people the item is shared with, copied phone to phone over Bluetooth or Wi-Fi |
 | A tiny blurred preview of attached photos | Firestore | The same people as the photo |
 | A push token for each phone you sign in on | Firestore, under your account | Only you, and the FairSplit notification service |
 
 Sign-in uses your Google account through Firebase Authentication. We don't receive your password.
 Your profile picture is copied from your Google account the first time, unless you change it. It's
 resized and re-encoded on your phone before it's stored.
+Attached photos are shrunk and re-encoded on your phone before upload, which also removes their
+location and other hidden details.
 
 ## Notifications
 
@@ -29,6 +32,11 @@ the text you typed. It reads that item from Firestore, writes a short notificati
 example "Ali added Groceries · you owe Rs 300") and sends it through Google's Firebase Cloud
 Messaging. It keeps nothing except a one-day marker that stops the same notification being sent
 twice. You can turn notifications off in Settings; signing out removes the phone's token.
+
+Once a week the same service checks that each shared ledger's balances add up. It reads who paid
+and who owes on each expense and payment (amounts and people, not titles or notes), keeps nothing,
+and if the numbers are off it sends a silent message so the phone of someone in that ledger fixes
+them. Nothing is shown to you when this happens.
 
 ## What we don't do
 
