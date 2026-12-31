@@ -1,6 +1,6 @@
 # FairSplit privacy policy
 
-_Last updated: 10 December 2026 (weekly balance check)_
+_Last updated: 1 January 2027 (the assistant remembers chats, and what it sends)_
 
 FairSplit helps people who live or travel together split expenses, share duties and manage their
 own money. This page explains what the app stores, where, and who can see it.
@@ -65,3 +65,27 @@ them. Nothing is shown to you when this happens.
 
 Questions or deletion requests: open an issue at
 https://github.com/SE-Muhammad-Shamoil/fairsplit-releases/issues
+
+## The AI assistant (Ask)
+
+It only runs when you use it. What happens depends on how you use it:
+
+| You use | What is sent | To whom |
+|---|---|---|
+| The shared assistant | Your sentence and the recent lines of the same chat; the names of the groups and people you can add expenses with; the notes you asked it to remember; and facts it may need to answer: balances, spending totals, recent shared and personal entries, budgets, goals, account balances, repeating bills and chores (no passwords, no ids) | FairSplit's Worker, which passes it to Google Gemini, or to Groq when Gemini's daily limit is used up. FairSplit doesn't store it; we only count how many requests you made today |
+| Your own key | The same text | Straight to your provider (Groq, Gemini or OpenAI), under your key and their terms. The key stays on your phone, encrypted, and never reaches FairSplit |
+| A model on your phone (questions only) | Nothing | It runs entirely on the phone. The model file is downloaded once from Hugging Face and checked against a fixed fingerprint |
+| The Speak button | Your voice, to your phone's voice typing | That is Google's speech service or the one your phone uses; FairSplit never receives the audio. The words appear in the box and nothing happens until you tap Ask |
+
+**Google may use what is sent to Gemini.** FairSplit uses Gemini's free plan, and Google's terms for that plan let
+it use the content to improve its products, which can include people reading it. If you don't want that, use a model
+on your phone for questions, or your own key from a provider whose terms you prefer, or don't use the assistant.
+
+**Your chats and notes stay on your phone.** Saved chats and the things you asked it to remember are kept only in
+the app's private storage, separately for each account, and are not backed up or uploaded. The recent lines of a
+chat travel with your next message in that chat. Delete a chat from "Your chats", or a note from the assistant's
+settings. Deleting your account or uninstalling the app removes them all.
+
+The assistant states facts from your records and lists options. It does not give financial advice.
+
+Nothing is ever added, changed or paid without you tapping "Add it" (or "Add all") on a preview.
