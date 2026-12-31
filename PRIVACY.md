@@ -86,6 +86,10 @@ the app's private storage, separately for each account, and are not backed up or
 chat travel with your next message in that chat. Delete a chat from "Your chats", or a note from the assistant's
 settings. Deleting your account or uninstalling the app removes them all.
 
+**"Look closer with AI" in Personal** runs only when you tap it. It sends that month's personal figures: totals, categories,
+the biggest entries with their names, budgets, goals and repeating costs. It goes the same way as your messages (see the table
+above). The answer is kept on your phone with your chats. The short insights above the button are worked out on your phone.
+
 The assistant states facts from your records and lists options. It does not give financial advice.
 
 Nothing is ever added, changed or paid without you tapping "Add it" (or "Add all") on a preview.
